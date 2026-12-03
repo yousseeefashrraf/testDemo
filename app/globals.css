@@ -1,0 +1,5 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+@keyframes scan{from{top:0}to{top:calc(100% - 3px)}}
+.scanline{position:absolute;left:0;right:0;height:3px;background:#2E7D32;animation:scan 1s ease-in-out infinite alternate}
+@keyframes flash{50%{opacity:.2}}
+.flash{animation:flash .9s steps(1) infinite}
