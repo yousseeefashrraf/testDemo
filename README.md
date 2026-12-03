@@ -25,3 +25,6 @@ Push to GitHub, import the repo at vercel.com/new, accept the defaults. No envir
 1. `/demo` → Reset. 2. Trigger child separation. 3. Open `/` and acknowledge or dispatch. 4. Open `/parent` and `/kiosk` (Scan Parent Bracelet). 5. Child located, then Confirm reunion.
 
 Stack: Next.js 14 (App Router), TypeScript, Tailwind CSS 3, lucide-react.
+
+## Real map
+The dashboard has a "Real map" toggle and `/parent` shows a live-location map (Leaflet, OpenStreetMap and Esri imagery tiles, no API key). Positions are simulated GPS fixes defined in `lib/geo.ts`; change `CENTER` to relocate the scenario. Tiles need internet access.

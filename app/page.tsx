@@ -1,16 +1,19 @@
 'use client'
 import { useState, ReactNode } from 'react'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { LayoutDashboard, Siren, Watch, Radio, History, Activity, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { useSim, STATUS, EVENTS, STAFF, SENSORS, RES, tone, clock, where, dist } from '@/lib/store'
 import AirportMap from '@/components/AirportMap'
 import { Badge, Btn, Card, Table } from '@/components/ui'
 
+const RealMap = dynamic(() => import('@/components/RealMap'), { ssr: false, loading: () => <div className="h-56 rounded-md border border-line bg-stone-100" /> })
 const NAV: [string, LucideIcon][] = [['Overview', LayoutDashboard], ['Active Incidents', Siren], ['Bracelet Registry', Watch], ['Airport Sensors', Radio], ['Response History', History], ['System Status', Activity]]
 
 export default function Ops() {
   const { step, go } = useSim()
   const [v, setV] = useState(0)
+  const [real, setReal] = useState(false)
   const live = step > 0 && step < 6
   const busy = step >= 3 && step < 6
   const online = SENSORS.filter((s) => s.on).length
@@ -55,7 +58,7 @@ export default function Ops() {
     <div key="o" className="space-y-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{stats.map(([k, x]) => <div key={k} className="rounded-lg border border-line bg-white p-3"><div className="text-[11px] uppercase tracking-wider text-char/60">{k}</div><div className="text-2xl font-semibold">{x}</div></div>)}</div>
       <div className="grid gap-4 xl:grid-cols-3">
-        <div className="space-y-4 xl:col-span-2"><Card title="Terminal 3 · live map" right={<Badge>Simulated sensors</Badge>}><AirportMap /></Card><Card title="Sensor network">{sensors}</Card></div>
+        <div className="space-y-4 xl:col-span-2"><Card title={real ? 'Live location · Terminal 3' : 'Terminal 3 · live map'} right={<div className="flex items-center gap-2"><Badge>Simulated</Badge><Btn kind="ghost" className="!px-2 !py-1 text-xs" onClick={() => setReal(!real)}>{real ? 'Terminal plan' : 'Real map'}</Btn></div>}>{real ? <RealMap /> : <AirportMap />}</Card><Card title="Sensor network">{sensors}</Card></div>
         <div className="space-y-4">{incident}{staff}</div>
       </div>
     </div>,
